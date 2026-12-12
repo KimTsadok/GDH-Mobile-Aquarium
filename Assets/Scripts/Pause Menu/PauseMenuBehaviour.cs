@@ -31,6 +31,12 @@ public class PauseMenuBehaviour : MonoBehaviour
         }
     }
 
+    public void Pause()
+    {
+        pauseMenu.SetActive(true);
+
+    }
+
     public void Settings()
     {
         // should contain also audio
