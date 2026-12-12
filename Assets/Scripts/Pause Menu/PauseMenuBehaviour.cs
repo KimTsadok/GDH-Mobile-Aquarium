@@ -33,12 +33,12 @@ public class PauseMenuBehaviour : MonoBehaviour
 
     public void Settings()
     {
-        
+        // should contain also audio
     }
     
-    public void Audio()
+    public void Restart()
     {
-        
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
     public void Resume()
