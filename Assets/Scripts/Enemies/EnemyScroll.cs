@@ -4,6 +4,16 @@ public class EnemyScroll : MonoBehaviour
 {
     public float moveSpeed = 3f;
 
+     [Header("Hover Movement")]
+    public float minHoverDistance = 0.2f;
+    public float maxHoverDistance = 0.5f;
+    public float minHoverSpeed = 0.5f;
+    public float maxHoverSpeed = 1.2f;
+    private float startingX;
+    private float hoverDistance;
+    private float hoverSpeed;
+    private float hoverDirection;
+
     [Header("UI Boundaries")]
     public RectTransform leftForeground;
     public RectTransform rightForeground;
@@ -34,9 +44,7 @@ public class EnemyScroll : MonoBehaviour
             new Vector3(leftEdge, 0f, 0f)
         ).x;
 
-        float rightWorld = mainCamera.ScreenToWorldPoint(
-            new Vector3(rightEdge, 0f, 0f)
-        ).x;
+        float rightWorld = mainCamera.ScreenToWorldPoint(new Vector3(rightEdge, 0f, 0f)).x;
 
         float enemyWidth = GetComponent<Renderer>().bounds.extents.x;
 
@@ -47,21 +55,29 @@ public class EnemyScroll : MonoBehaviour
 
         float screenBottom = mainCamera.transform.position.y - mainCamera.orthographicSize;
 
-        transform.position = new Vector3(
-            randomX,
-            screenBottom - 1f,
-            transform.position.z
-        );
+        transform.position = new Vector3(randomX,screenBottom - 1f,transform.position.z);
+
+
+        startingX = transform.position.x;
+
+        hoverDistance = Random.Range(minHoverDistance, maxHoverDistance);
+
+        hoverSpeed = Random.Range(minHoverSpeed, maxHoverSpeed);
+
+        hoverDirection = Random.value < 0.5f ? -1f : 1f;
     }
 
     void Update()
     {
-        transform.Translate(
-            Vector3.up * moveSpeed * Time.deltaTime
-        );
+        float newY = transform.position.y + moveSpeed * Time.deltaTime;
 
-        float screenTop = mainCamera.transform.position.y
-                          + mainCamera.orthographicSize;
+        float hoverOffset = Mathf.Sin(Time.time * hoverSpeed);
+
+        float newX = startingX + hoverOffset * hoverDistance * hoverDirection;
+
+        transform.position = new Vector3(newX,newY,transform.position.z);
+
+        float screenTop = mainCamera.transform.position.y + mainCamera.orthographicSize;
 
         if (transform.position.y > screenTop + 1f)
         {
