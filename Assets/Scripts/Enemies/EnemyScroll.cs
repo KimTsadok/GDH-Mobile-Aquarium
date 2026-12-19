@@ -1,18 +1,22 @@
+
 using UnityEngine;
 
 public class EnemyScroll : MonoBehaviour
 {
     public float moveSpeed = 3f;
 
-     [Header("Hover Movement")]
+    [Header("Hover Movement")]
     public float minHoverDistance = 0.2f;
     public float maxHoverDistance = 0.5f;
     public float minHoverSpeed = 0.5f;
     public float maxHoverSpeed = 1.2f;
+
     private float startingX;
     private float hoverDistance;
     private float hoverSpeed;
     private float hoverDirection;
+
+    private EnemySpawner enemySpawner;
 
     [Header("UI Boundaries")]
     public RectTransform leftForeground;
@@ -30,19 +34,11 @@ public class EnemyScroll : MonoBehaviour
         leftForeground.GetWorldCorners(leftCorners);
         rightForeground.GetWorldCorners(rightCorners);
 
-        float leftEdge = mainCamera.WorldToScreenPoint
-        (
-            leftCorners[2]
-        ).x;
+        float leftEdge = mainCamera.WorldToScreenPoint(leftCorners[2]).x;
 
-        float rightEdge = mainCamera.WorldToScreenPoint
-        (
-            rightCorners[0]
-        ).x;
+        float rightEdge = mainCamera.WorldToScreenPoint(rightCorners[0]).x;
 
-        float leftWorld = mainCamera.ScreenToWorldPoint(
-            new Vector3(leftEdge, 0f, 0f)
-        ).x;
+        float leftWorld = mainCamera.ScreenToWorldPoint(new Vector3(leftEdge, 0f, 0f)).x;
 
         float rightWorld = mainCamera.ScreenToWorldPoint(new Vector3(rightEdge, 0f, 0f)).x;
 
@@ -57,12 +53,11 @@ public class EnemyScroll : MonoBehaviour
 
         transform.position = new Vector3(randomX,screenBottom - 1f,transform.position.z);
 
-
         startingX = transform.position.x;
 
-        hoverDistance = Random.Range(minHoverDistance, maxHoverDistance);
+        hoverDistance = Random.Range(minHoverDistance,maxHoverDistance);
 
-        hoverSpeed = Random.Range(minHoverSpeed, maxHoverSpeed);
+        hoverSpeed = Random.Range(minHoverSpeed,maxHoverSpeed);
 
         hoverDirection = Random.value < 0.5f ? -1f : 1f;
     }
@@ -82,6 +77,25 @@ public class EnemyScroll : MonoBehaviour
         if (transform.position.y > screenTop + 1f)
         {
             Destroy(gameObject);
+        }
+    }
+
+    public void SetSpawner(EnemySpawner spawner)
+    {
+        enemySpawner = spawner;
+    }
+
+    public void SetBoundaries(RectTransform left, RectTransform right)
+    {
+        leftForeground = left;
+        rightForeground = right;
+    }
+
+    void OnDestroy()
+    {
+        if (enemySpawner != null)
+        {
+            enemySpawner.EnemyDestroyed();
         }
     }
 }
