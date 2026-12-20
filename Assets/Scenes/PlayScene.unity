@@ -1618,7 +1618,7 @@ GameObject:
   - component: {fileID: 1977971759}
   m_Layer: 0
   m_Name: Player_Placeholder
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2053,6 +2053,10 @@ PrefabInstance:
       propertyPath: rightForeground
       value: 
       objectReference: {fileID: 800558571}
+    - target: {fileID: 6066440896606643381, guid: ee00e08e771e0bb488e8cc9f342396e6, type: 3}
+      propertyPath: m_BodyType
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8644972864365265121, guid: ee00e08e771e0bb488e8cc9f342396e6, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

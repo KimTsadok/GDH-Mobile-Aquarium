@@ -2,15 +2,14 @@ using UnityEngine;
 
 public class EnemyDamage : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+     public int contactDamage = 1;
 
-    // Update is called once per frame
-    void Update()
+     private void OnTriggerEnter2D(Collider2D other)
     {
-        
+        if (other.CompareTag("Player"))
+        {
+            Debug.Log("Enemy touched the Player");
+            Debug.Log("Player takes " + contactDamage + " damage");
+        }
     }
 }
