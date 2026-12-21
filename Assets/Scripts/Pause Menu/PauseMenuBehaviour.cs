@@ -16,7 +16,7 @@ public class PauseMenuBehaviour : MonoBehaviour
         if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
         {
             Debug.Log("Escape was pressed!");
-        }
+       
 
         if (!isMenuActive && Keyboard.current.escapeKey.wasPressedThisFrame)
         {
@@ -29,16 +29,25 @@ public class PauseMenuBehaviour : MonoBehaviour
         {
             pauseMenu.SetActive(false);
             isMenuActive = false;
-            Time.timeScale = 0;
+            Time.timeScale = 1;
 
+        }
         }
     }
 
     public void Pause()
     {
         pauseMenu.SetActive(true);
+        isMenuActive = true;
         Time.timeScale = 0; // makes the game stop in the background
 
+        /*if (isMenuActive)
+        {
+            pauseMenu.SetActive(false);
+            Time.timeScale = 0;
+            isMenuActive = false;
+
+        }*/
 
     }
 
