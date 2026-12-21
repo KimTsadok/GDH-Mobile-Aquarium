@@ -260,7 +260,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 8495622350287398956, guid: a0ab8226b7a560144aaba158fa65dcdc, type: 3}
         m_TargetAssemblyTypeName: PauseMenuBehaviour, Assembly-CSharp
         m_MethodName: Pause
         m_Mode: 1
