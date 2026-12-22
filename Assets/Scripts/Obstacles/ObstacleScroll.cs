@@ -6,10 +6,33 @@ public class ObstacleScroll : MonoBehaviour
 
     private ObstacleSpawner obstacleSpawner;
     private Camera mainCamera;
-
+    public RectTransform leftForeground;
+    public RectTransform rightForeground;
     void Start()
     {
         mainCamera = Camera.main;
+
+        Vector3[] leftCorners = new Vector3[4];
+        Vector3[] rightCorners = new Vector3[4];
+
+        float leftEdge = mainCamera.WorldToScreenPoint(leftCorners[2]).x;
+
+        float rightEdge = mainCamera.WorldToScreenPoint(rightCorners[0]).x;
+
+        float leftWorld = mainCamera.ScreenToWorldPoint(new Vector3(leftEdge, 0f, 0f)).x;
+
+        float rightWorld = mainCamera.ScreenToWorldPoint(new Vector3(rightEdge, 0f, 0f)).x;
+
+        float enemyWidth = GetComponent<Renderer>().bounds.extents.x;
+
+        float minX = leftWorld + enemyWidth;
+        float maxX = rightWorld - enemyWidth;
+
+        float randomX = Random.Range(minX, maxX);
+
+        float screenBottom = mainCamera.transform.position.y - mainCamera.orthographicSize;
+
+        transform.position = new Vector3(randomX,screenBottom - 1f,transform.position.z);
 
     }
 

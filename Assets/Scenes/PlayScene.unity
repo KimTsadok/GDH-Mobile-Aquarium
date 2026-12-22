@@ -2240,6 +2240,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ObstacleScroll
   moveSpeed: 3
+  leftForeground: {fileID: 1094448425}
+  rightForeground: {fileID: 800558571}
 --- !u!1001 &5595683268332350610
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2248,6 +2250,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1435763447}
     m_Modifications:
+    - target: {fileID: 931154163496789565, guid: a606d1a5b01fa44488cd9b762d1a5270, type: 3}
+      propertyPath: leftForeground
+      value: 
+      objectReference: {fileID: 1094448425}
+    - target: {fileID: 931154163496789565, guid: a606d1a5b01fa44488cd9b762d1a5270, type: 3}
+      propertyPath: rightForeground
+      value: 
+      objectReference: {fileID: 800558571}
     - target: {fileID: 4615822014281824837, guid: a606d1a5b01fa44488cd9b762d1a5270, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.08768
@@ -2304,13 +2314,13 @@ PrefabInstance:
       addedObject: {fileID: 2093508424}
     - targetCorrespondingSourceObject: {fileID: 6770004175409935888, guid: a606d1a5b01fa44488cd9b762d1a5270, type: 3}
       insertIndex: -1
+      addedObject: {fileID: 2093508426}
+    - targetCorrespondingSourceObject: {fileID: 6770004175409935888, guid: a606d1a5b01fa44488cd9b762d1a5270, type: 3}
+      insertIndex: -1
       addedObject: {fileID: 2093508423}
     - targetCorrespondingSourceObject: {fileID: 6770004175409935888, guid: a606d1a5b01fa44488cd9b762d1a5270, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2093508422}
-    - targetCorrespondingSourceObject: {fileID: 6770004175409935888, guid: a606d1a5b01fa44488cd9b762d1a5270, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 2093508426}
   m_SourcePrefab: {fileID: 100100000, guid: a606d1a5b01fa44488cd9b762d1a5270, type: 3}
 --- !u!1001 &7757095653363793540
 PrefabInstance:
