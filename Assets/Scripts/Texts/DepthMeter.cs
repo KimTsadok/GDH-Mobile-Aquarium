@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using TMPro;
 
@@ -10,18 +9,18 @@ public class DepthMeter : MonoBehaviour
     [Header("UI References")]
     public TextMeshProUGUI depthText;
 
-    private float currentDepth = 0f;
+    public float CurrentDepth { get; private set; }
 
     void Update()
     {
-        currentDepth += descentSpeed * Time.deltaTime;
+        CurrentDepth += descentSpeed * Time.deltaTime;
 
-        depthText.text = "-" + Mathf.FloorToInt(currentDepth) + " m";
+        depthText.text = "-" + Mathf.FloorToInt(CurrentDepth) + " m";
     }
 
     public void ResetDepth()
     {
-        currentDepth = 0f;
+        CurrentDepth = 0f;
         depthText.text = "0 m";
     }
 }
