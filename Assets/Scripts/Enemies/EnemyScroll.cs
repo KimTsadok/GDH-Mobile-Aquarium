@@ -1,4 +1,3 @@
-
 using UnityEngine;
 
 public class EnemyScroll : MonoBehaviour
@@ -10,7 +9,6 @@ public class EnemyScroll : MonoBehaviour
     public float maxHoverDistance = 0.5f;
     public float minHoverSpeed = 0.5f;
     public float maxHoverSpeed = 1.2f;
-
     private float startingX;
     private float hoverDistance;
     private float hoverSpeed;
