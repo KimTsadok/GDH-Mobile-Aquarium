@@ -532,6 +532,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e6ae6ac27c1cad4f8e322b6e3f78f57, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  attackPoint: {fileID: 1941641097}
+  heldTrident: {fileID: 1381832261}
+  tridentProjectile: {fileID: 530295494568126639, guid: f28424371a0755847901952285569f7c, type: 3}
 --- !u!1 &1381832261
 GameObject:
   m_ObjectHideFlags: 0

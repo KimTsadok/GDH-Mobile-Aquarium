@@ -1,4 +1,3 @@
-using System.Runtime.InteropServices;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -14,7 +13,7 @@ public class PlayerAttack : MonoBehaviour
     // implement collision and damage (with enemies and obstacles)
 
     float touchStartTime, maxTapDuration;
-    bool isDragged = false;
+    //bool isDragged = false;
     [SerializeField] Transform attackPoint;
     [SerializeField] GameObject heldTrident, tridentProjectile;
 
@@ -28,20 +27,28 @@ public class PlayerAttack : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        HandleTouchInput();
+        HandleAttackInput();
     }
 
 
-    private void HandleTouchInput()
+    private void HandleAttackInput()
     {
         // detect left mouse key pressed for pc
         // and detect single tap for touch screen
-        if (Touchscreen.current != null || Mouse.current != null)
+        if (Mouse.current != null)
         {
-           if (Mouse.current) // Touchscreen.current.primaryTouch.tap ||
+            if (Mouse.current.leftButton.wasPressedThisFrame)
             {
-                Debug.Log("A press has been detected ");
-            }            
+                Debug.Log("A mouse click was detected! ");
+            }
+        }
+        
+        if (Touchscreen.current != null)
+        {
+            if (Touchscreen.current.primaryTouch.tap.wasPressedThisFrame)
+            {
+                Debug.Log("A tap was detected! ");
+            }
         }
     }
 
