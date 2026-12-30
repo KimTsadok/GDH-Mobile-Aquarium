@@ -1,10 +1,16 @@
 fileFormatVersion: 2
-guid: efe4e753b902551459a9cfa19eaf41e9
+guid: 47e7149a4a99b3342a54ebd6a4792178
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -7641563930861066185
-    second: anglerfish_0
+      213: -5767296258902905291
+    second: pufferfish_small_idle_enemy_spritesheet_0
+  - first:
+      213: -4451095891872701749
+    second: pufferfish_small_idle_enemy_spritesheet_1
+  - first:
+      213: 5463010886445205565
+    second: pufferfish_small_idle_enemy_spritesheet_2
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -46,12 +52,12 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 1
+  spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 32
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -113,23 +119,67 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: anglerfish_0
+      name: pufferfish_small_idle_enemy_spritesheet_0
       rect:
         serializedVersion: 2
         x: 0
-        y: 4
-        width: 30
-        height: 23
+        y: 0
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 738a6947716b3f590800000000000000
-      internalID: -7641563930861066185
+      spriteID: 53e27a5eb9276ffa0800000000000000
+      internalID: -5767296258902905291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pufferfish_small_idle_enemy_spritesheet_1
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 0
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc22ab78ed78a32c0800000000000000
+      internalID: -4451095891872701749
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pufferfish_small_idle_enemy_spritesheet_2
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 0
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3888aaf47380db40800000000000000
+      internalID: 5463010886445205565
       vertices: []
       indices: 
       edges: []
@@ -138,7 +188,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 5e97eb03825dee720800000000000000
+    spriteID: 34dda26b8bd2e71459c2893b5d6ee677
     internalID: 0
     vertices: []
     indices: 
@@ -146,9 +196,13 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":32.0,"y":32.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      anglerfish_0: -7641563930861066185
+      pufferfish_small_idle_enemy_spritesheet_0: -5767296258902905291
+      pufferfish_small_idle_enemy_spritesheet_1: -4451095891872701749
+      pufferfish_small_idle_enemy_spritesheet_2: 5463010886445205565
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

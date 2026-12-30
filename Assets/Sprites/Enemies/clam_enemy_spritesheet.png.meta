@@ -1,13 +1,16 @@
 fileFormatVersion: 2
-guid: 2fe7fdebbf1b433428e3c42c9bce9731
+guid: 84ba411d84308f04b81f1991bee6c3f4
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -488698168087384284
-    second: clam_0
+      213: -7499901738709134257
+    second: clam_enemy_spritesheet_0
   - first:
-      213: -6966071968424964877
-    second: clam_1
+      213: 8932442558980861518
+    second: clam_enemy_spritesheet_1
+  - first:
+      213: -7985251114138221067
+    second: clam_enemy_spritesheet_2
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -54,7 +57,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 32
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -78,7 +81,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -116,45 +119,67 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: clam_0
+      name: clam_enemy_spritesheet_0
       rect:
         serializedVersion: 2
-        x: 7
-        y: 3
-        width: 22
-        height: 22
+        x: 0
+        y: 0
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 42f64c8fa9bc739f0800000000000000
-      internalID: -488698168087384284
+      spriteID: f4458e5da1ffae790800000000000000
+      internalID: -7499901738709134257
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: clam_1
+      name: clam_enemy_spritesheet_1
       rect:
         serializedVersion: 2
-        x: 41
-        y: 7
-        width: 20
-        height: 16
+        x: 32
+        y: 0
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 3fc493ad37a835f90800000000000000
-      internalID: -6966071968424964877
+      spriteID: e4ea2a86e2966fb70800000000000000
+      internalID: 8932442558980861518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clam_enemy_spritesheet_2
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 0
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f5cf7b5b60be2190800000000000000
+      internalID: -7985251114138221067
       vertices: []
       indices: 
       edges: []
@@ -163,7 +188,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 96f3e9b77f307f7429f5cbee0e5f7557
     internalID: 0
     vertices: []
     indices: 
@@ -171,10 +196,13 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":32.0,"y":32.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      clam_0: -488698168087384284
-      clam_1: -6966071968424964877
+      clam_enemy_spritesheet_0: -7499901738709134257
+      clam_enemy_spritesheet_1: 8932442558980861518
+      clam_enemy_spritesheet_2: -7985251114138221067
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

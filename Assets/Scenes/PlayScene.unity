@@ -143,7 +143,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 234279353}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c8579d8cc246b38438b50906e3837c4a, type: 3}
   m_Name: 
@@ -151,7 +151,7 @@ MonoBehaviour:
   depthMeter: {fileID: 2049823121}
   leftPattern: {fileID: 1807532297}
   rightPattern: {fileID: 1058623927}
-  zone1Texture: {fileID: 2800000, guid: dafe5cc4006a3574e9cdb5102f73946c, type: 3}
+  zone1Texture: {fileID: 2800000, guid: c3f41bd079f394e42b78b13b5476995d, type: 3}
   zone2Texture: {fileID: 2800000, guid: 6f77498f3bdf46346a54e1324d191965, type: 3}
   zone3Texture: {fileID: 2800000, guid: 9a20e65ca6b706a4eb3a1edcd7d2c497, type: 3}
 --- !u!4 &234279355
@@ -1339,6 +1339,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ScrollingWallPattern
   tileSize: 300
   scrollSpeed: 0.5
+  flipHorizontally: 0
 --- !u!114 &1058623927
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1359,7 +1360,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Texture: {fileID: 2800000, guid: dafe5cc4006a3574e9cdb5102f73946c, type: 3}
+  m_Texture: {fileID: 2800000, guid: c3f41bd079f394e42b78b13b5476995d, type: 3}
   m_UVRect:
     serializedVersion: 2
     x: 0
@@ -11981,6 +11982,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ScrollingWallPattern
   tileSize: 300
   scrollSpeed: 0.5
+  flipHorizontally: 1
 --- !u!114 &1807532297
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12001,10 +12003,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Texture: {fileID: 2800000, guid: dafe5cc4006a3574e9cdb5102f73946c, type: 3}
+  m_Texture: {fileID: 2800000, guid: c3f41bd079f394e42b78b13b5476995d, type: 3}
   m_UVRect:
     serializedVersion: 2
-    x: 0
+    x: 0.5
     y: 0
     width: 1
     height: 1
@@ -12852,6 +12854,26 @@ PrefabInstance:
       propertyPath: m_Name
       value: Left_Foreground_Placeholder
       objectReference: {fileID: 0}
+    - target: {fileID: 8379449123770530132, guid: 05ffe04180236324e985971a510a4b41, type: 3}
+      propertyPath: m_Color.a
+      value: 0.40392157
+      objectReference: {fileID: 0}
+    - target: {fileID: 8379449123770530132, guid: 05ffe04180236324e985971a510a4b41, type: 3}
+      propertyPath: m_Color.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8379449123770530132, guid: 05ffe04180236324e985971a510a4b41, type: 3}
+      propertyPath: m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8379449123770530132, guid: 05ffe04180236324e985971a510a4b41, type: 3}
+      propertyPath: m_Color.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8379449123770530132, guid: 05ffe04180236324e985971a510a4b41, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -13109,6 +13131,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 253764088}
     m_Modifications:
+    - target: {fileID: 769116883380130640, guid: 111f0d75c00c9cb46abf685d712f02e8, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8381614152555647688, guid: 111f0d75c00c9cb46abf685d712f02e8, type: 3}
       propertyPath: m_Name
       value: Right_Foreground_Placeholder

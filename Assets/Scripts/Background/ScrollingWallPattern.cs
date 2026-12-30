@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -7,6 +6,8 @@ public class ScrollingWallPattern : MonoBehaviour
 {
     [SerializeField] private int tileSize = 32;
     [SerializeField] private float scrollSpeed = 0.5f;
+    [SerializeField] private bool flipHorizontally = false;
+    
 
     private RawImage pattern;
     private Rect uvRect;
@@ -37,14 +38,25 @@ public class ScrollingWallPattern : MonoBehaviour
     }
 
     private void UpdateTiling()
+{
+    Vector2 size = GetComponent<RectTransform>().rect.size;
+
+    previousSize = size;
+
+    // Only repeat vertically
+    uvRect.width = 1f;
+    uvRect.height = size.y / tileSize;
+
+    if (flipHorizontally)
     {
-        Vector2 size = GetComponent<RectTransform>().rect.size;
-
-        previousSize = size;
-
-        uvRect.width = size.x / tileSize;
-        uvRect.height = size.y / tileSize;
-
-        pattern.uvRect = uvRect;
+        uvRect.x = 1f;
+        uvRect.width = -1f;
     }
+    else
+    {
+        uvRect.x = 0f;
+    }
+
+    pattern.uvRect = uvRect;
+}
 }

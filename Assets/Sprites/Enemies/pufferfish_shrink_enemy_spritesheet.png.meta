@@ -1,10 +1,16 @@
 fileFormatVersion: 2
-guid: dafe5cc4006a3574e9cdb5102f73946c
+guid: 35c71a8e3f8f09f41a4d28e2f6778515
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -2576064968195509344
-    second: Zone1_Sides_0
+      213: -2607465095075660854
+    second: pufferfish_shrink_enemy_spritesheet_0
+  - first:
+      213: 668557645452634779
+    second: pufferfish_shrink_enemy_spritesheet_1
+  - first:
+      213: -3569197621529910751
+    second: pufferfish_shrink_enemy_spritesheet_2
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -40,9 +46,9 @@ TextureImporter:
     filterMode: 0
     aniso: 1
     mipBias: 0
-    wrapU: 0
-    wrapV: 0
-    wrapW: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
@@ -51,13 +57,13 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 32
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
-  alphaIsTransparency: 0
+  alphaIsTransparency: 1
   spriteTessellationDetail: -1
-  textureType: 0
+  textureType: 8
   textureShape: 1
   singleChannelComponent: 0
   flipbookRows: 1
@@ -113,7 +119,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Zone1_Sides_0
+      name: pufferfish_shrink_enemy_spritesheet_0
       rect:
         serializedVersion: 2
         x: 0
@@ -121,15 +127,81 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 0a3f06c5f8aff3cd0800000000000000
-      internalID: -2576064968195509344
+      spriteID: acbf8cb9f4c60dbd0800000000000000
+      internalID: -2607465095075660854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pufferfish_shrink_enemy_spritesheet_1
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 0
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9a6319e2a1374900800000000000000
+      internalID: 668557645452634779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pufferfish_shrink_enemy_spritesheet_2
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 0
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1226a837ca9a77ec0800000000000000
+      internalID: -3569197621529910751
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pufferfish_shrink_enemy_spritesheet_3
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 0
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9041376d108cc764b9b3797b6c673d6a
+      internalID: -915011147
       vertices: []
       indices: 
       edges: []
@@ -138,7 +210,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 2be5ec73ebd0b624e8051b2f014d89d9
     internalID: 0
     vertices: []
     indices: 
@@ -146,9 +218,14 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":32.0,"y":32.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      Zone1_Sides_0: -2576064968195509344
+      pufferfish_shrink_enemy_spritesheet_0: -2607465095075660854
+      pufferfish_shrink_enemy_spritesheet_1: 668557645452634779
+      pufferfish_shrink_enemy_spritesheet_2: -3569197621529910751
+      pufferfish_shrink_enemy_spritesheet_3: -915011147
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
