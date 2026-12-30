@@ -535,6 +535,7 @@ MonoBehaviour:
   attackPoint: {fileID: 1941641097}
   heldTrident: {fileID: 1381832261}
   tridentProjectile: {fileID: 530295494568126639, guid: f28424371a0755847901952285569f7c, type: 3}
+  responsiveFore: {fileID: 641833577}
 --- !u!1 &1381832261
 GameObject:
   m_ObjectHideFlags: 0
