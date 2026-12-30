@@ -43,14 +43,14 @@ public class ScrollingWallPattern : MonoBehaviour
 
     previousSize = size;
 
-    // Only repeat vertically
-    uvRect.width = 1f;
+    // Repeat according to the available dimensions
+    uvRect.width = size.x / tileSize;
     uvRect.height = size.y / tileSize;
 
     if (flipHorizontally)
     {
-        uvRect.x = 1f;
-        uvRect.width = -1f;
+        uvRect.x = uvRect.width;
+        uvRect.width = -uvRect.width;
     }
     else
     {
