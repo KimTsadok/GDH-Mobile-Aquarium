@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using System.Collections;
 
 
 public class PlayerAttack : MonoBehaviour
@@ -13,8 +14,9 @@ public class PlayerAttack : MonoBehaviour
     // implement collision and damage (with enemies and obstacles)
 
      [SerializeField] Transform attackPoint;
-    [SerializeField] GameObject heldTrident, tridentProjectile;
+    [SerializeField] GameObject heldTrident, tridentPrefab;
     [SerializeField] ResponsiveForeground responsiveFore;
+    private bool isAttacking = false;
 
 
     // Update is called once per frame
@@ -53,6 +55,8 @@ public class PlayerAttack : MonoBehaviour
 
     public void Attack(Vector2 coords) // original screen position
     {
+        if (isAttacking || Time.timeScale == 0f) 
+        return;
 
         if (IsValidArea(coords))
         {
@@ -66,6 +70,24 @@ public class PlayerAttack : MonoBehaviour
             {
                 // attack
                 Debug.Log("Valid attack! ");
+                Vector2 direction = (Vector2)(worldPos - attackPoint.position);
+                direction = direction.normalized;
+                // launch the trident to that direction while simultaneously disabling the held trident, for a few secs and then enabling held trident
+                // and disabling projectile trident
+                
+                if (direction != Vector2.zero)
+                {
+                    isAttacking = true;
+                    
+                    // instantiate proejctile
+                    GameObject tridentProj = Instantiate(tridentPrefab ,attackPoint.position, Quaternion.identity);
+                    TridentProjectile projectile = tridentProj.GetComponent<TridentProjectile>();
+                    projectile.Initialize(direction);
+
+                    heldTrident.SetActive(false);
+                    StartCoroutine(RestoreTrident(tridentProj));               
+                }
+            
                 
             }
 
@@ -79,20 +101,38 @@ public class PlayerAttack : MonoBehaviour
 
     private bool IsValidArea(Vector2 position)
     {
-        bool isInsideLeftForeground = RectTransformUtility.RectangleContainsScreenPoint(responsiveFore.leftForeground, position, Camera.main);
-        bool isInsideRightForeground = RectTransformUtility.RectangleContainsScreenPoint(responsiveFore.rightForeground, position, Camera.main);
-
-        Debug.Log("Right: " + isInsideRightForeground);
-        Debug.Log("Left: " + isInsideLeftForeground);
-
-        if (isInsideLeftForeground || isInsideRightForeground)
+        // Reject positions outside the gameplay camera
+        if (!Camera.main.pixelRect.Contains(position))
         {
-            Debug.Log("Invalid foreground");
             return false;
         }
-        
-        return true;
+
+        Canvas canvas = responsiveFore.GetComponent<Canvas>();
+        Camera uiCamera = canvas.worldCamera;
+
+        RectTransform left = responsiveFore.leftForeground;
+        RectTransform right = responsiveFore.rightForeground;
+
+        // Retrieve the actual inner edges in world space
+        Vector3 leftEdge = left.TransformPoint(new Vector3(left.rect.xMax, left.rect.center.y, 0));
+
+        Vector3 rightEdge = right.TransformPoint(new Vector3(right.rect.xMin, right.rect.center.y, 0));
+
+        // Convert foreground edges into screen coordinates
+        float minX = uiCamera.WorldToScreenPoint(leftEdge).x;
+        float maxX = uiCamera.WorldToScreenPoint(rightEdge).x;
+
+        Debug.Log($"Tap X: {position.x}, Min X: {minX}, Max X: {maxX}");
+
+        return position.x >= minX && position.x <= maxX;
     }
 
+    private IEnumerator RestoreTrident(GameObject projectile)
+    {
+        yield return new WaitUntil(() => projectile == null);
+
+        heldTrident.SetActive(true);
+        isAttacking = false;
+    }
     
 }
