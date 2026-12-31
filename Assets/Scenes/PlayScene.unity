@@ -1062,8 +1062,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -750, y: 0}
-  m_SizeDelta: {x: 126.2, y: 528}
+  m_AnchoredPosition: {x: -430, y: 0}
+  m_SizeDelta: {x: 126.2, y: 650}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &851566718
 MonoBehaviour:
@@ -6622,9 +6622,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BackgroundPhaseController
   backgroundRenderer: {fileID: 1449575564}
   depthMeter: {fileID: 2049823121}
-  lightColour: {r: 0.4325596, g: 0.7439286, b: 0.87169814, a: 1}
-  darkColour: {r: 0.24487711, g: 0.3558006, b: 0.6150943, a: 1}
-  blackColour: {r: 0.10720541, g: 0.1072054, b: 0.23773581, a: 1}
+  lightColour: {r: 0.18039216, g: 0.49411765, b: 0.7058824, a: 1}
+  darkColour: {r: 0.078431375, g: 0.29411766, b: 0.54901963, a: 1}
+  blackColour: {r: 0.047058824, g: 0.13725491, b: 0.2901961, a: 1}
   firstTransitionDistance: 20
   secondTransitionDistance: 20
 --- !u!1 &1522070868
@@ -6638,6 +6638,7 @@ GameObject:
   - component: {fileID: 1522070869}
   - component: {fileID: 1522070871}
   - component: {fileID: 1522070870}
+  - component: {fileID: 1522070872}
   m_Layer: 5
   m_Name: LeftWall_Background
   m_TagString: Untagged
@@ -6702,6 +6703,23 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1522070868}
   m_CullTransparentMesh: 1
+--- !u!114 &1522070872
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1522070868}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 023549b2e05b49b4ea9e58a6ef41120c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WallsPhaseController
+  backgroundImage: {fileID: 1522070870}
+  depthMeter: {fileID: 2049823121}
+  lightColour: {r: 0.145, g: 0.29, b: 0.533, a: 1}
+  darkColour: {r: 0.25, g: 0.25, b: 0.45, a: 1}
+  blackColour: {r: 0.03, g: 0.03, b: 0.05, a: 1}
 --- !u!1 &1522090017
 GameObject:
   m_ObjectHideFlags: 0
@@ -12383,6 +12401,7 @@ GameObject:
   - component: {fileID: 1927730480}
   - component: {fileID: 1927730482}
   - component: {fileID: 1927730481}
+  - component: {fileID: 1927730483}
   m_Layer: 5
   m_Name: RightWall_Background
   m_TagString: Untagged
@@ -12447,6 +12466,23 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1927730479}
   m_CullTransparentMesh: 1
+--- !u!114 &1927730483
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1927730479}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 023549b2e05b49b4ea9e58a6ef41120c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WallsPhaseController
+  backgroundImage: {fileID: 1927730481}
+  depthMeter: {fileID: 2049823121}
+  lightColour: {r: 0.145, g: 0.29, b: 0.533, a: 1}
+  darkColour: {r: 0.25, g: 0.25, b: 0.45, a: 1}
+  blackColour: {r: 0.03, g: 0.03, b: 0.05, a: 1}
 --- !u!1 &2000194221
 GameObject:
   m_ObjectHideFlags: 0
@@ -12600,7 +12636,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -760.78, y: 343.11}
+  m_AnchoredPosition: {x: -443.9, y: 400.01}
   m_SizeDelta: {x: 205, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2049823119
