@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 576390136242408086}
   - component: {fileID: -3066840979145807121}
   - component: {fileID: 1344351180024416779}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Projected_trident_placeholder
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -166,8 +166,8 @@ Rigidbody2D:
     m_Bits: 0
   m_Interpolate: 0
   m_SleepingMode: 1
-  m_CollisionDetection: 0
-  m_Constraints: 0
+  m_CollisionDetection: 1
+  m_Constraints: 4
 --- !u!114 &1344351180024416779
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -66,7 +66,7 @@ public class PlayerAttack : MonoBehaviour
             Vector3 worldPos = Camera.main.ScreenToWorldPoint(screenPos);
             Debug.Log("Converted world position: " + worldPos);
 
-            if (worldPos.y <= attackPoint.transform.position.y) // where the player tapped vs where the player is
+            if (worldPos.y <= attackPoint.position.y) // where the player tapped vs where the player is
             {
                 // attack
                 Debug.Log("Valid attack! ");
