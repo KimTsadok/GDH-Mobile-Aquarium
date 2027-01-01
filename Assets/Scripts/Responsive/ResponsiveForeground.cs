@@ -38,9 +38,7 @@ void Update()
         float screenWidth = canvasRect.rect.width;
         float screenHeight = canvasRect.rect.height;
 
-        float foregroundWidth = screenWidth > screenHeight
-            ? landscapeWidth
-            : portraitWidth;
+        float foregroundWidth = screenWidth > screenHeight ? landscapeWidth : portraitWidth;
 
         SetForegroundWidth(leftForeground, 0f, foregroundWidth);
         SetForegroundWidth(rightForeground, 1f, foregroundWidth);
@@ -56,5 +54,19 @@ void Update()
 
         foreground.sizeDelta = new Vector2(width, 0f);
         foreground.anchoredPosition = Vector2.zero;
+    }
+
+
+    public void GetGameplayScreenBounds(out float minX, out float maxX)
+    { // retrieve the current horizontal boundaries of the gameplay area, regardless of screen resolution or orientation
+        Canvas canvas = GetComponent<Canvas>();
+        Camera uiCamera = canvas.worldCamera;
+
+        Vector3 leftEdge = leftForeground.TransformPoint(new Vector3(leftForeground.rect.xMax, leftForeground.rect.center.y, 0));
+
+        Vector3 rightEdge = rightForeground.TransformPoint(new Vector3(rightForeground.rect.xMin, rightForeground.rect.center.y, 0));
+
+        minX = uiCamera.WorldToScreenPoint(leftEdge).x;
+        maxX = uiCamera.WorldToScreenPoint(rightEdge).x;
     }
 }
