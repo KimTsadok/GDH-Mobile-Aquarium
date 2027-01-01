@@ -5,21 +5,16 @@ public class BackgroundPhaseController : MonoBehaviour
 {
     [Header("Background Reference")]
     [SerializeField] private SpriteRenderer backgroundRenderer;
+    [SerializeField] private DepthMeter depthMeter;
 
     [Header("Phase Colours")]
     [SerializeField] private Color lightColour = new Color(0.96f, 0.76f, 0.48f, 1f);
     [SerializeField] private Color darkColour = new Color(0.25f, 0.25f, 0.45f, 1f);
     [SerializeField] private Color blackColour = new Color(0.03f, 0.03f, 0.05f, 1f);
 
-    [Header("Timing Settings")]
-    [SerializeField] private float timeBeforeFirstTransition = 30f;
-    [SerializeField] private float timeBeforeSecondTransition = 50f;
-    [SerializeField] private float transitionDuration = 10f;
-
-    private float transitionTimer = 0f;
-    private float waitingTimer = 0f;
-
-    private int currentPhase = 0;
+    [Header("Transition Settings")]
+    [SerializeField] private float firstTransitionDistance = 20f;
+    [SerializeField] private float secondTransitionDistance = 20f;
 
     private Material backgroundMaterial;
 
@@ -34,69 +29,42 @@ public class BackgroundPhaseController : MonoBehaviour
 
     private void Update()
     {
-        if (currentPhase == 0)
-        {
-            waitingTimer += Time.deltaTime;
+        float depth = depthMeter.CurrentDepth;
 
-            if (waitingTimer >= timeBeforeFirstTransition)
-            {
-                currentPhase = 1;
-                transitionTimer = 0f;
-            }
+        if (depth < 100f - firstTransitionDistance)
+        {
+            SetColours(lightColour, darkColour, 0f);
         }
 
-        else if (currentPhase == 1)
+        else if (depth < 100f)
         {
-            transitionTimer += Time.deltaTime;
+        float progress = Mathf.InverseLerp(100f - firstTransitionDistance,100f,depth);
 
-            float progress = 1f;
-
-            if (transitionDuration > 0f)
-            {
-                progress = Mathf.Clamp01(transitionTimer / transitionDuration);
-            }
-
-            backgroundMaterial.SetFloat("_Progress", progress);
-
-            if (progress >= 1f)
-            {
-                currentPhase = 2;
-                waitingTimer = 0f;
-
-                backgroundMaterial.SetColor("_FromColor", darkColour);
-                backgroundMaterial.SetColor("_ToColor", blackColour);
-                backgroundMaterial.SetFloat("_Progress", 0f);
-            }
+            SetColours(lightColour, darkColour, progress);
         }
 
-        else if (currentPhase == 2)
+        else if (depth < 200f - secondTransitionDistance)
         {
-            waitingTimer += Time.deltaTime;
-
-            if (waitingTimer >= timeBeforeSecondTransition)
-            {
-                currentPhase = 3;
-                transitionTimer = 0f;
-            }
+            SetColours(darkColour, blackColour, 0f);
         }
 
-        else if (currentPhase == 3)
+        else if (depth < 200f)
         {
-            transitionTimer += Time.deltaTime;
+        float progress = Mathf.InverseLerp(200f - secondTransitionDistance,200f,depth);
 
-            float progress = 1f;
-
-            if (transitionDuration > 0f)
-            {
-                progress = Mathf.Clamp01(transitionTimer / transitionDuration);
-            }
-
-            backgroundMaterial.SetFloat("_Progress", progress);
-
-            if (progress >= 1f)
-            {
-                currentPhase = 4;
-            }
+        SetColours(darkColour, blackColour, progress);
         }
+
+        else
+        {
+            SetColours(darkColour, blackColour, 1f);
+        }
+    }
+    private void SetColours(Color from, Color to, float progress)
+    
+    {
+    backgroundMaterial.SetColor("_FromColor", from);
+    backgroundMaterial.SetColor("_ToColor", to);
+    backgroundMaterial.SetFloat("_Progress", progress);
     }
 }
