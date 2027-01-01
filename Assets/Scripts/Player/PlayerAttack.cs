@@ -99,30 +99,13 @@ public class PlayerAttack : MonoBehaviour
 
     }
 
-    private bool IsValidArea(Vector2 position)
+    private bool IsValidArea(Vector2 position) // Determines whether an input position is inside those boundaries
     {
         // Reject positions outside the gameplay camera
         if (!Camera.main.pixelRect.Contains(position))
-        {
             return false;
-        }
 
-        Canvas canvas = responsiveFore.GetComponent<Canvas>();
-        Camera uiCamera = canvas.worldCamera;
-
-        RectTransform left = responsiveFore.leftForeground;
-        RectTransform right = responsiveFore.rightForeground;
-
-        // Retrieve the actual inner edges in world space
-        Vector3 leftEdge = left.TransformPoint(new Vector3(left.rect.xMax, left.rect.center.y, 0));
-
-        Vector3 rightEdge = right.TransformPoint(new Vector3(right.rect.xMin, right.rect.center.y, 0));
-
-        // Convert foreground edges into screen coordinates
-        float minX = uiCamera.WorldToScreenPoint(leftEdge).x;
-        float maxX = uiCamera.WorldToScreenPoint(rightEdge).x;
-
-        Debug.Log($"Tap X: {position.x}, Min X: {minX}, Max X: {maxX}");
+        responsiveFore.GetGameplayScreenBounds(out float minX, out float maxX);
 
         return position.x >= minX && position.x <= maxX;
     }

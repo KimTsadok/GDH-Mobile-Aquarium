@@ -57,4 +57,18 @@ void Update()
         foreground.sizeDelta = new Vector2(width, 0f);
         foreground.anchoredPosition = Vector2.zero;
     }
+
+    
+    public void GetGameplayScreenBounds(out float minX, out float maxX)
+    {
+        Canvas canvas = GetComponent<Canvas>();
+        Camera uiCamera = canvas.worldCamera;
+
+        Vector3 leftEdge = leftForeground.TransformPoint(new Vector3(leftForeground.rect.xMax, leftForeground.rect.center.y, 0));
+
+        Vector3 rightEdge = rightForeground.TransformPoint(new Vector3(rightForeground.rect.xMin, rightForeground.rect.center.y, 0));
+
+        minX = uiCamera.WorldToScreenPoint(leftEdge).x;
+        maxX = uiCamera.WorldToScreenPoint(rightEdge).x;
+    }
 }

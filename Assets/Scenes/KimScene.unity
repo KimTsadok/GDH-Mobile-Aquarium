@@ -234,6 +234,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 561947048390775001, guid: fe109b4c4bbf0d64e9365b9db730598a, type: 3}
+      propertyPath: responsiveFore
+      value: 
+      objectReference: {fileID: 641833577}
     - target: {fileID: 834516277979800276, guid: fe109b4c4bbf0d64e9365b9db730598a, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
