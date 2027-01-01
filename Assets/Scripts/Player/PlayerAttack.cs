@@ -36,7 +36,6 @@ public class PlayerAttack : MonoBehaviour
             {
                 Debug.Log("A mouse click was detected! ");
                 Vector2 mousePos = Mouse.current.position.ReadValue();
-                Debug.Log("Mouse coords: " + mousePos);
                 Attack(mousePos);
             }
         }
@@ -47,7 +46,6 @@ public class PlayerAttack : MonoBehaviour
             {
                 Debug.Log("A tap was detected! ");
                 Vector2 touchPos = Touchscreen.current.primaryTouch.position.ReadValue();
-                Debug.Log("Touch coords: " + touchPos);
                 Attack(touchPos);
             }
         }
@@ -64,7 +62,6 @@ public class PlayerAttack : MonoBehaviour
             Vector3 screenPos = new Vector3(coords.x, coords.y, cameraDepth);
 
             Vector3 worldPos = Camera.main.ScreenToWorldPoint(screenPos);
-            Debug.Log("Converted world position: " + worldPos);
 
             if (worldPos.y <= attackPoint.position.y) // where the player tapped vs where the player is
             {
@@ -72,7 +69,8 @@ public class PlayerAttack : MonoBehaviour
                 Debug.Log("Valid attack! ");
                 Vector2 direction = (Vector2)(worldPos - attackPoint.position);
                 direction = direction.normalized;
-                // launch the trident to that direction while simultaneously disabling the held trident, for a few secs and then enabling held trident
+                // launch the trident to that direction while simultaneously
+                //  disabling the held trident, for 2 secs and then enabling held trident
                 // and disabling projectile trident
                 
                 if (direction != Vector2.zero)

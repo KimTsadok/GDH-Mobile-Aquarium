@@ -38,9 +38,7 @@ void Update()
         float screenWidth = canvasRect.rect.width;
         float screenHeight = canvasRect.rect.height;
 
-        float foregroundWidth = screenWidth > screenHeight
-            ? landscapeWidth
-            : portraitWidth;
+        float foregroundWidth = screenWidth > screenHeight ? landscapeWidth : portraitWidth;
 
         SetForegroundWidth(leftForeground, 0f, foregroundWidth);
         SetForegroundWidth(rightForeground, 1f, foregroundWidth);
@@ -58,9 +56,9 @@ void Update()
         foreground.anchoredPosition = Vector2.zero;
     }
 
-    
+
     public void GetGameplayScreenBounds(out float minX, out float maxX)
-    {
+    { // retrieve the current horizontal boundaries of the gameplay area, regardless of screen resolution or orientation
         Canvas canvas = GetComponent<Canvas>();
         Camera uiCamera = canvas.worldCamera;
 

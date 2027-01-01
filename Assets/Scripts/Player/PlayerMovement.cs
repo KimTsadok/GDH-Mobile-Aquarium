@@ -26,18 +26,15 @@ public class PlayerMovement : MonoBehaviour
         // Keyboard input
         if (Keyboard.current != null)
         {
-            if (Keyboard.current.leftArrowKey.isPressed ||
-                Keyboard.current.aKey.isPressed)
+            if (Keyboard.current.leftArrowKey.isPressed || Keyboard.current.aKey.isPressed)
                 horizontalInput = -1f;
 
-            if (Keyboard.current.rightArrowKey.isPressed ||
-                Keyboard.current.dKey.isPressed)
+            if (Keyboard.current.rightArrowKey.isPressed || Keyboard.current.dKey.isPressed)
                 horizontalInput = 1f;
         }
 
         // Touch input
-        if (Touchscreen.current != null &&
-            Touchscreen.current.primaryTouch.press.isPressed)
+        if (Touchscreen.current != null && Touchscreen.current.primaryTouch.press.isPressed)
         {
             float touchX = Touchscreen.current.primaryTouch.position.ReadValue().x;
 
